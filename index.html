@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hugot ni Joan - Full Aesthetic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fceabb, #f8b195, #f67280, #c06c84);
+    background-size: 400% 400%;
+    animation: gradientShift 25s ease infinite;
+    color: #333;
+    transition: background 0.5s;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating shapes */
+.shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    background: rgba(255, 255, 255, 0.5);
+    filter: blur(40px);
+    animation: floatShape 20s linear infinite;
+}
+@keyframes floatShape {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(50px, -200px) scale(1.2); }
+    100% { transform: translate(0,0) scale(1); }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ff6b6b;
+    clip-path: polygon(50% 0%, 61% 14%, 75% 14%, 100% 40%, 75% 80%, 50% 100%, 25% 80%, 0 40%, 25% 14%, 39% 14%);
+    animation: floatHeart 8s infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(0) translateX(0); opacity:0.7; }
+    50% { transform: translateY(-200px) translateX(50px); opacity:0.3; }
+    100% { transform: translateY(0) translateX(0); opacity:0.7; }
+}
+
+/* Hugot container */
+.container {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    overflow-y: auto; /* allows scroll for long Hugot */
+    max-height: 70vh; /* prevents container from overflowing screen */
+}
+
+/* Title */
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #f67280;
+    text-shadow: 0 0 10px rgba(246,114,128,0.5);
+}
+
+/* Hugot text */
+#joke {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+    word-wrap: break-word; /* ensures long Hugot wraps */
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+/* Buttons */
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 5px;
+    transition: all 0.3s;
+}
+#nextJoke {
+    background: linear-gradient(90deg, #f67280, #c06c84);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+#nextJoke:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+#themeToggle {
+    background: #f8b195;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+#themeToggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+    h1 { font-size: 3.5rem; }
+    #joke { font-size: 1.5rem; }
+    button { font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating shapes -->
+<div class="shapes" id="shapes"></div>
+
+<!-- Hearts container -->
+<div id="hearts"></div>
+
+<div class="container">
+    <h1>🕷️ Hugot ni Joan</h1>
+    <div id="joke">Click the button to feel the vibes 😎</div>
+    <button id="nextJoke" onclick="generateJoke()">Next Hugot</button>
+</div>
+<button id="themeToggle" onclick="toggleTheme()">Switch Theme</button>
+
+<script>
+// Full Hugot texts
+const jokes = [
+    "kung ang usok ay masakit sa mata, mas masakit ang makita mong may kasama syang iba",
+    "Hi crush gusto mo ba ng kalan? KALANDIAN",
+    "kung ang ilonggo sang jackfruit ay langka, pwede taka ma tawag langga?",
+    "Kahit anong suot mo, mas bagay parin tayu!",
+    "ikakagalit ba ng lupang hinirang kung ang iniibig ko ay ikaw",
+    "kung ang rock ay bato, i miss u baby koo",
+    "ang pag ibig ay parang sipon, why do you keep pulling it back when it's better to let go",
+    "sana star nalng tayu, para may something butuin us",
+    "alam mo kung bakit madilim tuwing gabi? kasi walng gabi na hndi kita namimiss baby ko",
+    "anong silbe ang pag para mo sa jeep kung ako ang para sayo",
+    "pag laki kopo, gusto ko maging tayu",
+    "sana maging gwapo ako Kahit 1 day lng, hirap kase pag araw araw",
+    "porket nasa impyerno demonyo na, diba pwedeng nagpapainit lng kasi nanlalamig kana",
+    "siguro magkakaroon lng ako nang enough rest kapag sa dibdib mo na ako nagpahinga",
+    "nakakasawa ng yakapin ang unan, pwede bang ikaw naman",
+    "kaya siguro right handed ako, kase i can treat you right",
+    "hindi na ako gumagamit ng Google, kase nung nakilala kita, the search is over",
+    "math kaba? because you stole half of my brain cell",
+    "turuan kita pano matulog nang mahimbing. step 1: tabi ka saken",
+    "Bago ka mang husga ng ibang tao kumain ka muna sa tamang oras wag ka papagutom iloveyou",
+    "Oo gamer ka, pero diko sinabing paglaruan moko",
+    "sabi nila if you love someone you should fight for it kaya inaaway kita",
+    "the sun is for the light the moon is for the night and you the rest of my life",
+    "learn to love yourself, and love me na rin",
+    "bago mo'ko awayin, kiss muna",
+    "kanta ka ba ni Daniel Padilla? kase NASAYO NA ANG LAHAT",
+    "magagalit ba si earth pag sinabi kung ikaw ang mundo ko?",
+    "kung ang baso ay cup, pwede ba kitang malaplap?",
+    "notes for today is wag kang mag mahal kung hndi naman ako yan",
+    "Paano ka mag ggrow kung ayaw mo magpadilig"
+];
+
+let currentIndex = 0;
+function generateJoke() {
+    const jokeEl = document.getElementById("joke");
+    jokeEl.style.opacity = 0;
+    jokeEl.style.transform = `translateY(${Math.random()*30-15}px)`;
+    setTimeout(()=>{
+        jokeEl.innerText = jokes[currentIndex];
+        jokeEl.style.opacity = 1;
+        jokeEl.style.transform = `translateY(0px)`;
+        currentIndex++;
+        if(currentIndex >= jokes.length) currentIndex = 0;
+    }, 300);
+}
+
+// Theme toggle
+let darkMode = false;
+function toggleTheme() {
+    darkMode = !darkMode;
+    if(darkMode){
+        document.body.style.background = 'linear-gradient(135deg, #355c7d, #6c5b7b, #c06c84)';
+    } else {
+        document.body.style.background = 'linear-gradient(135deg, #fceabb, #f8b195, #f67280, #c06c84)';
+    }
+}
+
+// Floating shapes
+const shapesContainer = document.getElementById('shapes');
+for(let i=0;i<30;i++){
+    const s = document.createElement('div');
+    s.classList.add('shape');
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.width = 50 + Math.random()*100 + 'px';
+    s.style.height = 50 + Math.random()*100 + 'px';
+    s.style.animationDuration = (10+Math.random()*10)+'s';
+    shapesContainer.appendChild(s);
+}
+
+// Floating hearts
+const heartsContainer = document.getElementById('hearts');
+for(let i=0;i<15;i++){
+    const h = document.createElement('div');
+    h.classList.add('heart');
+    h.style.left = Math.random()*100+'vw';
+    h.style.top = Math.random()*100+'vh';
+    h.style.animationDuration = (6+Math.random()*6)+'s';
+    heartsContainer.appendChild(h);
+}
+</script>
+</body>
+</html>
